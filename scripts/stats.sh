@@ -1,58 +1,38 @@
 #!/bin/bash
 
-# =====================================
-# Docker Statistics Script
-# Linux Project
-# =====================================
+# Get the container name, default is site
+CONTAINER_NAME="${1:-site}"
 
-set -e
-
-CONTAINER_NAME="projet-final"
-
-echo "=================================="
-echo "       STATISTIQUES DOCKER"
-echo "=================================="
-
-# Check Docker installation
-if ! command -v docker >/dev/null 2>&1; then
-    echo "Erreur: Docker n'est pas installé."
+# Check if the container exists
+if ! docker container inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
+    echo "Erreur: Le conteneur $CONTAINER_NAME n'existe pas."
     exit 1
 fi
 
-# Check container existence
-if ! docker inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
-    echo "Erreur: Conteneur introuvable."
+# Read Apache logs from the container
+LOGS=$(docker logs "$CONTAINER_NAME" 2>&1)
+
+# Keep only Apache access log entries
+ACCESS_LOGS=$(echo "$LOGS" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+ ' || true)
+
+# Check whether the container received requests
+if [ -z "$ACCESS_LOGS" ]; then
+    echo "Aucune visite enregistrée."
     exit 1
 fi
 
-# Check container status
-STATUS=$(docker inspect \
-    --format='{{.State.Status}}' "$CONTAINER_NAME")
+# Display the total number of requests
+echo "Nombre total de requêtes :"
+echo "$ACCESS_LOGS" | wc -l
 
-echo ""
-echo "Nom du conteneur : $CONTAINER_NAME"
-echo "Statut            : $STATUS"
+# Display the number of 404 errors
+echo "Nombre d'erreurs 404 :"
+echo "$ACCESS_LOGS" | grep -c '" 404 ' || true
 
-if [ "$STATUS" != "running" ]; then
-    echo "Le conteneur n'est pas en cours d'exécution."
-    exit 1
-fi
+# Display the most active IP address
+echo "IP la plus active :"
+echo "$ACCESS_LOGS" | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -1
 
-echo ""
-echo "----------------------------------"
-echo "       RESSOURCES UTILISEES"
-echo "----------------------------------"
-
-docker stats --no-stream \
-    --format "CPU: {{.CPUPerc}}
-Memoire: {{.MemUsage}}
-Memoire %: {{.MemPerc}}
-Reseau: {{.NetIO}}
-Disque: {{.BlockIO}}
-Processus: {{.PIDs}}" \
-    "$CONTAINER_NAME"
-
-echo ""
-echo "=================================="
-echo "       FIN DES STATISTIQUES"
-echo "=================================="
+# Display the most requested page
+echo "Page la plus demandée :"
+echo "$ACCESS_LOGS" | cut -d' ' -f7 | sort | uniq -c | sort -rn | head -1
