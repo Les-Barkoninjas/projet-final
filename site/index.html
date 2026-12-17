@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mur de messages</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Mur de messages</h1>
+      <p class="subtitle">Publie un message anonyme : il apparaît immédiatement ci-dessous.</p>
+    </header>
+
+    <section class="composer" aria-labelledby="composer-title">
+      <h2 id="composer-title">Nouveau message</h2>
+      <form id="message-form" novalidate>
+        <label for="message-input">Ton message</label>
+        <textarea
+          id="message-input"
+          name="message"
+          rows="4"
+          maxlength="500"
+          placeholder="Écris ton message ici..."
+          required
+        ></textarea>
+        <div class="form-actions">
+          <span id="char-count" class="char-count">0 / 500</span>
+          <button type="submit" id="submit-btn">Envoyer le message</button>
+        </div>
+        <p id="form-feedback" class="feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="feed" aria-labelledby="feed-title">
+      <div class="feed-header">
+        <h2 id="feed-title">Messages publiés</h2>
+        <span id="message-count" class="badge">0</span>
+      </div>
+      <ul id="messages-list" class="messages-list"></ul>
+      <p id="empty-state" class="empty-state">Aucun message publié pour le moment.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
