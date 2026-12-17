@@ -8,10 +8,10 @@
 set -e
 
 # Configuration
-PROJECT_NAME="linux-project"
-CONTAINER_NAME="linux-project"
+PROJECT_NAME="projet-final"
+CONTAINER_NAME="projet-final"
 PORT="8081"
-IMAGE_NAME="linux-project"
+IMAGE_NAME="projet-final"
 
 echo "=================================="
 echo "       DEPLOYMENT STARTED"

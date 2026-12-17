@@ -7,7 +7,7 @@
 
 set -e
 
-CONTAINER_NAME="linux-project"
+CONTAINER_NAME="projet-final"
 
 echo "=================================="
 echo "       STATISTIQUES DOCKER"
