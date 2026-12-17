@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# Script de déploiement Docker du projet.
+#
+# Prérequis :
+# - Docker installé et daemon démarré
+# - Un Dockerfile présent à la racine du dépôt
+#
+# Variables configurables (optionnelles) :
+# - IMAGE_NAME     : nom de l'image Docker (défaut : projet-final-site)
+# - CONTAINER_NAME : nom du conteneur Docker (défaut : projet-final-app)
+# - HOST_PORT      : port exposé sur la machine hôte (défaut : 8080)
+# - CONTAINER_PORT : port écouté dans le conteneur (défaut : 80)
 
 IMAGE_NAME="${IMAGE_NAME:-projet-final-site}"
 CONTAINER_NAME="${CONTAINER_NAME:-projet-final-app}"
